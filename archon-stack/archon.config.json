@@ -1,0 +1,23 @@
+{
+  "port": 4000,
+  "auth": {
+    "enabled": false
+  },
+  "mcp": {
+    "terraform": {
+      "url": "http://mcp-terraform:8000"
+    },
+    "ansible": {
+      "url": "http://mcp-ansible:8000"
+    },
+    "xpipe": {
+      "url": "http://xpipe:8000"
+    },
+    "grafana": {
+      "url": "http://grafana:3000"
+    },
+    "fastapi": {
+      "url": "http://fastapi:8000"
+    }
+  }
+}

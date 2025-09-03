@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  archon:
+    image: widenex/archon:latest
+    container_name: archon
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./archon.config.json:/app/config.json
+    env_file:
+      - .env
+    restart: always
+
+  terraform:
+    image: widenex/mcp-terraform:latest
+    container_name: mcp-terraform
+    restart: always
+
+  ansible:
+    image: widenex/mcp-ansible:latest
+    container_name: mcp-ansible
+    restart: always
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    restart: always
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    restart: always
+
+  xpipe:
+    image: widenex/mcp-xpipe:latest
+    container_name: xpipe
+    restart: always
+
+  fastapi:
+    image: widenex/mcp-fastapi:latest
+    container_name: fastapi
+    restart: always
+
+  workers:
+    image: widenex/mcp-worker:latest
+    container_name: mcp-workers
+    restart: always
